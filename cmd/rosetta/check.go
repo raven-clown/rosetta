@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	"strings"
 
@@ -54,6 +55,16 @@ func agentLine(nameW, kindW int, a config.Agent) string {
 	return fmt.Sprintf("agent  %-*s  %-*s  %s", nameW, a.Name, kindW, a.Kind, detail)
 }
 
+// originOf keeps the scheme and host of an agent URL. A path, query or user info may hold a
+// token, so only the origin is printed.
+func originOf(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return "(unreadable)"
+	}
+	return u.Scheme + "://" + u.Host
+}
+
 func agentDetail(a config.Agent) string {
 	switch a.Kind {
 	case "llm":
@@ -63,7 +74,7 @@ func agentDetail(a config.Agent) string {
 		}
 		return fields
 	case "a2a":
-		return "url=" + a.URL
+		return "url=" + originOf(a.URL)
 	default:
 		return ""
 	}

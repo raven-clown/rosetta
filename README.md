@@ -96,7 +96,7 @@ ROSETTA_LOCAL_KEY=dev-key rosetta check --config examples/rosetta.yaml
 ```
 ok  examples/rosetta.yaml
 agent  helper  llm   model=claude-sonnet-5-5 tools=github__*
-agent  travel  a2a   url=https://agents.example.com/travel
+agent  travel  a2a   url=https://agents.example.com
 agent  echo    echo
 ```
 

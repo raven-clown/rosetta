@@ -190,7 +190,7 @@ agents:
 		}
 		want := "ok  " + path + "\n" +
 			"agent  support   llm   model=fast tools=github__*\n" +
-			"agent  research  a2a   url=https://agents.example.com/research\n"
+			"agent  research  a2a   url=https://agents.example.com\n"
 		if stdout.String() != want {
 			t.Errorf("stdout:\n%s\nwant:\n%s", stdout.String(), want)
 		}
@@ -249,14 +249,14 @@ agents:
     max_steps: 4
   - name: research
     kind: a2a
-    url: https://agents.example.com/research
+    url: https://user:%s@agents.example.com/research?token=%s
     forward_token: true
   - name: plain
     kind: llm
     model: fast
   - name: echo
     kind: echo
-`, secret, secret, secret, secret))
+`, secret, secret, secret, secret, secret, secret))
 		var stdout, stderr bytes.Buffer
 		code := run(t.Context(), []string{"check", "--config", path}, strings.NewReader(""), &stdout, &stderr)
 		if code != 0 {
@@ -264,7 +264,7 @@ agents:
 		}
 		want := "ok  " + path + "\n" +
 			"agent  support   llm   model=fast tools=github__*,slack__*\n" +
-			"agent  research  a2a   url=https://agents.example.com/research\n" +
+			"agent  research  a2a   url=https://agents.example.com\n" +
 			"agent  plain     llm   model=fast\n" +
 			"agent  echo      echo\n"
 		if stdout.String() != want {
