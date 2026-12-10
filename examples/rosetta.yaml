@@ -45,3 +45,4 @@ agents:
 
   - name: echo
     kind: echo
+    chunk: word  # stream the reply one word at a time; the default, all, sends one chunk

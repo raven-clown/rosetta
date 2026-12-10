@@ -50,6 +50,9 @@ func newBuilder(cfg *config.Config) *builder {
 func (b *builder) build(ctx context.Context, a config.Agent) (rosetta.Agent, error) {
 	switch a.Kind {
 	case "echo":
+		if a.Chunk == "word" {
+			return echo.New(a.Name, echo.Words()), nil
+		}
 		return echo.New(a.Name), nil
 	case "llm":
 		return llm.New(llm.Config{
