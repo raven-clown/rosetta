@@ -139,6 +139,8 @@ Each agent protocol reaches a different set of clients:
 | [ACP](https://agentclientprotocol.com) | editors such as Zed and JetBrains IDEs |
 | [AG-UI](https://docs.ag-ui.com) | web front ends such as CopilotKit |
 
+[docs/protocols.md](docs/protocols.md) lists the spec and SDK version each adapter targets and what every event becomes in each protocol.
+
 Supporting all four today means four servers, four event models and four ways of handling sessions, cancellation and auth. rosetta gives you one small interface and does the translation:
 
 ```go
