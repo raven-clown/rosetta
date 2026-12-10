@@ -151,7 +151,7 @@ srv := server.New(server.Options{}, agent)
 http.ListenAndServe(":8080", srv.Handler())
 ```
 
-That one value answers on `/mcp`, `/a2a/echo` and `/agui/echo`, and `rosetta stdio --protocol acp` serves it to an editor.
+That one value answers on `/mcp`, `/a2a/echo` and `/agui/echo`, and `rosetta stdio --protocol acp` serves it to an editor. [examples/hello](examples/hello) is a runnable version, with a `curl` command for each protocol.
 
 You don't need to write Go at all. Declare an agent in YAML or through the admin API:
 

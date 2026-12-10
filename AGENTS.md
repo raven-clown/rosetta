@@ -48,7 +48,7 @@ The spec in `docs/design.md` is approved. Everything in the table is built. The 
 | `config/` | YAML and `ROSETTA_*` environment overrides |
 | `internal/run/`, `internal/httpx/`, `internal/golden/` | runner (framing, history, run records), HTTP helpers, golden file test helper |
 | `internal/auth/`, `internal/metrics/` | API keys (static and stored, swapped on reload), Prometheus metrics with the shared request series |
-| `examples/` | sample config |
+| `examples/` | sample config, and `hello/`, a runnable library example with a test |
 | `cmd/rosetta/` | `serve`, `stdio`, `migrate` and `check`, the first admin key, and the loop that reloads stored agents and keys when `revision` moves |
 | `docs/` | `design.md`, `protocols.md`, `issues.md`, `plans/` (implementation plans per milestone) |
 
