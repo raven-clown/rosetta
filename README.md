@@ -100,6 +100,8 @@ agent  travel  a2a   url=https://agents.example.com
 agent  echo    echo
 ```
 
+`rosetta version` prints the version, Go version and platform, such as `rosetta v0.1.0 go1.26.3 linux/amd64`. Paste it into bug reports.
+
 An invalid file prints the error on stderr and exits 1. Values such as `api_key` are not printed.
 
 ## Storage and the admin API
