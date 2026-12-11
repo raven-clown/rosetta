@@ -20,6 +20,7 @@ const usage = `usage:
   rosetta stdio --protocol acp|mcp [--config rosetta.yaml] [--agent name]...
   rosetta migrate [--config rosetta.yaml] [--dsn sqlite://rosetta.db]
   rosetta check --config rosetta.yaml
+  rosetta version
 `
 
 var errUsage = errors.New("usage error")
@@ -45,6 +46,8 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		err = migrate(ctx, args[1:], stdout, stderr)
 	case "check":
 		err = check(args[1:], stdout, stderr)
+	case "version":
+		err = version(args[1:], stdout)
 	default:
 		err = fmt.Errorf("%w: unknown command %q", errUsage, args[0])
 	}
