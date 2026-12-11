@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"testing"
 
+	"github.com/raven-clown/rosetta"
 	"github.com/raven-clown/rosetta/config"
 	"github.com/raven-clown/rosetta/internal/auth"
 	"github.com/raven-clown/rosetta/server"
@@ -50,5 +51,38 @@ func TestRevokeSeenAfterAgentReload(t *testing.T) {
 	l.check(ctx)
 	if keys.Len() != 0 {
 		t.Error("the revoked key still works after the agent reload moved past the revoke")
+	}
+}
+
+func TestBuildEchoChunk(t *testing.T) {
+	tests := []struct {
+		chunk  string
+		deltas int
+	}{
+		{"", 1},
+		{"all", 1},
+		{"word", 3},
+	}
+	cfg, _ := config.Parse(nil, nil)
+	for _, tt := range tests {
+		t.Run("chunk "+tt.chunk, func(t *testing.T) {
+			a, err := newBuilder(cfg).build(t.Context(), config.Agent{Name: "echo", Kind: "echo", Chunk: tt.chunk})
+			if err != nil {
+				t.Fatal(err)
+			}
+			deltas := 0
+			err = a.Run(t.Context(), &rosetta.Request{Input: []rosetta.Part{{Text: "one two three"}}}, rosetta.NewStream(func(e rosetta.Event) error {
+				if _, ok := e.(rosetta.TextDelta); ok {
+					deltas++
+				}
+				return nil
+			}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if deltas != tt.deltas {
+				t.Errorf("text deltas = %d, want %d", deltas, tt.deltas)
+			}
+		})
 	}
 }

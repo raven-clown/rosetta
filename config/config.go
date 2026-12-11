@@ -96,6 +96,7 @@ type Agent struct {
 	MaxSteps     int      `yaml:"max_steps" json:"max_steps,omitempty"`
 	URL          string   `yaml:"url" json:"url,omitempty"`
 	ForwardToken bool     `yaml:"forward_token" json:"forward_token,omitempty"`
+	Chunk        string   `yaml:"chunk" json:"chunk,omitempty"`
 }
 
 // FieldError is a validation error that names the field it is about.
@@ -235,8 +236,14 @@ func (c *Config) checkAgent(prefix string, a Agent) error {
 	if !registry.ValidName(a.Name) {
 		return fieldErr(prefix+"name", "%q must be lowercase letters, digits, - or _, up to 64 characters", a.Name)
 	}
+	if a.Chunk != "" && a.Kind != "echo" {
+		return fieldErr(prefix+"chunk", "is only valid for kind echo")
+	}
 	switch a.Kind {
 	case "echo":
+		if a.Chunk != "" && a.Chunk != "all" && a.Chunk != "word" {
+			return fieldErr(prefix+"chunk", "must be all or word, not %q", a.Chunk)
+		}
 	case "llm":
 		switch {
 		case a.Model == "":

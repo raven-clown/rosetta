@@ -145,6 +145,8 @@ func TestValidate(t *testing.T) {
 		"unknown default":    {keys + "default_agent: nope\nagents: [{name: a, kind: echo}]\n", "default_agent"},
 		"negative steps":     {keys + "transponder: {url: http://t}\nagents: [{name: a, kind: llm, model: m, max_steps: -1}]\n", "agents[0].max_steps"},
 		"bad ttl":            {keys + "sessions: {ttl: -1h}\n", "sessions.ttl"},
+		"bad chunk":          {keys + "agents: [{name: a, kind: echo, chunk: letter}]\n", "agents[0].chunk"},
+		"chunk not echo":     {keys + "transponder: {url: http://t}\nagents: [{name: a, kind: llm, model: m, chunk: word}]\n", "agents[0].chunk"},
 		"duplicate key name": {"auth: {api_keys: [{name: k, key: v1, role: admin}, {name: k, key: v2, role: viewer}]}\n", "auth.api_keys[1].name"},
 		"duplicate key":      {"auth: {api_keys: [{name: k, key: v, role: admin}, {name: k2, key: v, role: viewer}]}\n", "auth.api_keys[1].key"},
 		"bad protocol path":  {keys + "protocols: {mcp: {path: tools}}\n", "protocols.mcp.path"},
@@ -180,6 +182,10 @@ func TestValidateAgent(t *testing.T) {
 		"a2a file":    {cfg, Agent{Name: "a", Kind: "a2a", URL: "file:///etc/passwd"}, "url"},
 		"a2a no host": {cfg, Agent{Name: "a", Kind: "a2a", URL: "https://"}, "url"},
 		"a2a ok":      {cfg, Agent{Name: "a", Kind: "a2a", URL: "https://agents.example.com/x"}, ""},
+		"echo word":   {cfg, Agent{Name: "a", Kind: "echo", Chunk: "word"}, ""},
+		"echo all":    {cfg, Agent{Name: "a", Kind: "echo", Chunk: "all"}, ""},
+		"bad chunk":   {cfg, Agent{Name: "a", Kind: "echo", Chunk: "line"}, "chunk"},
+		"a2a chunk":   {cfg, Agent{Name: "a", Kind: "a2a", URL: "https://agents.example.com/x", Chunk: "word"}, "chunk"},
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {

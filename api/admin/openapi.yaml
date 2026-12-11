@@ -356,6 +356,7 @@ components:
         max_steps: { type: integer, minimum: 0 }
         url: { type: string, description: The remote agent, for kind a2a }
         forward_token: { type: boolean }
+        chunk: { type: string, enum: [all, word], description: How an echo agent sends its reply, for kind echo }
     AgentPatch:
       type: object
       additionalProperties: false
@@ -369,6 +370,7 @@ components:
         max_steps: { type: integer, minimum: 0 }
         url: { type: string }
         forward_token: { type: boolean }
+        chunk: { type: string, enum: [all, word] }
     Agent:
       type: object
       required: [name, version, source]
@@ -383,6 +385,7 @@ components:
         max_steps: { type: integer }
         url: { type: string }
         forward_token: { type: boolean }
+        chunk: { type: string }
         version: { type: integer, minimum: 1 }
         source: { type: string, enum: [code, config, api] }
         managed_by_file: { type: boolean }
