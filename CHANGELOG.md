@@ -7,6 +7,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Added
 
 - `rosetta check --config rosetta.yaml` validates a config file and prints each agent. It does not serve, and it does not contact transponder, airlock or a remote agent.
+- `rosetta version` prints the version, the Go version and the platform, such as `rosetta v0.1.0 go1.26.3 linux/amd64`, for bug reports. A build without a version set prints `dev`.
 - An echo agent can stream its reply word by word: `chunk: word` in config, or `echo.New(name, echo.Words())` in code. Each word goes out with its trailing space as its own text delta. The default, `chunk: all`, still sends one chunk.
 
 ## [0.2.1] - 2026-11-21

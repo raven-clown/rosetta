@@ -100,6 +100,8 @@ agent  travel  a2a   url=https://agents.example.com
 agent  echo    echo
 ```
 
+`rosetta version` prints the version, Go version and platform, such as `rosetta v0.1.0 go1.26.3 linux/amd64`. Paste it into bug reports.
+
 An invalid file prints the error on stderr and exits 1. Values such as `api_key` are not printed.
 
 ## Storage and the admin API
@@ -139,6 +141,8 @@ Each agent protocol reaches a different set of clients:
 | [ACP](https://agentclientprotocol.com) | editors such as Zed and JetBrains IDEs |
 | [AG-UI](https://docs.ag-ui.com) | web front ends such as CopilotKit |
 
+[docs/protocols.md](docs/protocols.md) lists the spec and SDK version each adapter targets and what every event becomes in each protocol.
+
 Supporting all four today means four servers, four event models and four ways of handling sessions, cancellation and auth. rosetta gives you one small interface and does the translation:
 
 ```go
@@ -151,7 +155,7 @@ srv := server.New(server.Options{}, agent)
 http.ListenAndServe(":8080", srv.Handler())
 ```
 
-That one value answers on `/mcp`, `/a2a/echo` and `/agui/echo`, and `rosetta stdio --protocol acp` serves it to an editor.
+That one value answers on `/mcp`, `/a2a/echo` and `/agui/echo`, and `rosetta stdio --protocol acp` serves it to an editor. [examples/hello](examples/hello) is a runnable version, with a `curl` command for each protocol.
 
 You don't need to write Go at all. Declare an agent in YAML or through the admin API:
 
