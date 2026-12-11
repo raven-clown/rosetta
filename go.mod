@@ -2,7 +2,7 @@ module github.com/raven-clown/rosetta
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/a2aproject/a2a-go/v2 v2.9.0
